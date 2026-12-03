@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku - Azul &amp; Roxo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-block">
+        <h1>Sudoku</h1>
+        <p class="subtitle">Lógica pura, sem limite de tentativas</p>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <span class="stat-label">Nível</span>
+          <select id="difficulty" aria-label="Nível de dificuldade">
+            <option value="easy">Fácil</option>
+            <option value="medium" selected>Médio</option>
+            <option value="hard">Difícil</option>
+          </select>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Tempo</span>
+          <span id="timer" class="stat-value">00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-container">
+      <div id="board" class="board" role="grid" aria-label="Tabuleiro de Sudoku"></div>
+
+      <div class="controls">
+        <div class="action-buttons">
+          <button id="btn-new" class="btn primary">Novo Jogo</button>
+          <button id="btn-undo" class="btn">Desfazer</button>
+          <button id="btn-erase" class="btn">Apagar</button>
+          <button id="btn-notes" class="btn" aria-pressed="false">Notas: OFF</button>
+          <button id="btn-hint" class="btn">Dica</button>
+        </div>
+
+        <div id="numpad" class="numpad" aria-label="Teclado numérico"></div>
+      </div>
+    </main>
+
+    <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2>Parabéns! 🎉</h2>
+        <p>Você completou o Sudoku sem nenhum conflito!</p>
+        <p class="modal-time">Tempo final: <strong id="final-time">00:00</strong></p>
+        <button id="btn-play-again" class="btn primary">Jogar Novamente</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
